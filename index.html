@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SI-LANCAR | MAN 2 BANJARMASIN</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+    <style>
+        .grad-primary { background: linear-gradient(135deg, #059669 0%, #064e3b 100%); }
+        .glass { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.5); }
+        .input-focus:focus { border-color: #10b981 !important; outline: none; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1); }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen font-sans text-slate-900 pb-20">
+
+    <nav class="grad-primary text-white p-4 sticky top-0 z-50 shadow-xl">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <img src="https://iili.io/qhAg7kv.png" class="w-10 h-10 bg-white rounded-full p-1 shadow-md">
+                <span class="font-black text-xl italic uppercase tracking-tighter">SI-LANCAR</span>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="toggleModal('complaint-modal')" class="bg-red-500 hover:bg-red-600 px-3 py-2 rounded-xl text-[10px] font-black uppercase shadow-lg transition-all">Aduan</button>
+                <button onclick="toggleModal('track-modal')" class="bg-white/10 px-3 py-2 rounded-xl text-[10px] font-black uppercase border border-white/20">Lacak</button>
+                <button onclick="showAdmin()" class="bg-white/10 px-3 py-2 rounded-xl text-[10px] font-black uppercase border border-white/20">Admin</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-4xl mx-auto p-6 md:py-12">
+        <div class="text-center mb-8">
+            <img src="https://iili.io/qhAg7kv.png" class="w-20 mx-auto mb-4 drop-shadow-2xl">
+            <h1 class="text-4xl font-black text-emerald-900 tracking-tight uppercase leading-none">SI-LANCAR</h1>
+            <p class="text-[10px] font-bold text-emerald-700 uppercase tracking-widest leading-relaxed mt-2 text-center">
+                Sistem Informasi Layanan Administrasi Cepat, Akurat, dan Responsif<br>MAN 2 KOTA BANJARMASIN
+            </p>
+        </div>
+
+        <div class="glass p-8 md:p-10 rounded-[3rem] shadow-2xl relative overflow-hidden">
+            <form id="ptsp-form" class="space-y-5 text-sm relative z-10">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-[10px] font-black text-slate-400 uppercase mb-2 ml-1">Jenis Layanan</label>
+                        <select id="service_type" required class="w-full p-4 bg-slate-50 border-2 rounded-2xl font-bold text-slate-700 input-focus">
+                            <option value="" disabled selected>Pilih Layanan...</option>
+                            <option value="Legalisir Ijazah/Sertifikat">Legalisir Ijazah/Sertifikat</option>
+                            <option value="Surat Keterangan Aktif Belajar">Surat Keterangan Aktif Belajar (Tunjangan/Beasiswa)</option>
+                            <option value="Surat Keterangan Pindah Sekolah">Surat Keterangan Pindah Sekolah (Mutasi Keluar)</option>
+                            <option value="Rekomendasi Beasiswa">Permohonan Rekomendasi Beasiswa</option>
+                            <option value="Izin Penelitian">Permohonan Izin Penelitian (Mahasiswa/Alumni)</option>
+                            <option value="Pengganti Ijazah">Surat Keterangan Pengganti Ijazah (Hilang/Rusak)</option>
+                            <option value="Legalisir Piagam Penghargaan">Legalisir Piagam Penghargaan</option>
+                            <option value="Layanan Lainnya">Layanan Lainnya</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-black text-slate-400 uppercase mb-2 ml-1">Status Pemohon</label>
+                        <select id="applicant_type" required class="w-full p-4 bg-slate-50 border-2 rounded-2xl font-bold text-slate-700 input-focus">
+                            <option value="Siswa">Siswa Aktif</option>
+                            <option value="Alumni">Alumni</option>
+                            <option value="Guru">Guru / Pegawai</option>
+                            <option value="Masyarakat">Masyarakat Umum</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div><label class="block text-[10px] font-black text-slate-400 uppercase mb-2 ml-1">Nama Lengkap</label><input type="text" id="name" required class="w-full p-4 bg-slate-50 border-2 rounded-2xl font-bold input-focus"></div>
+                    <div><label class="block text-[10px] font-black text-slate-400 uppercase mb-2 ml-1">NIP / NIK</label><input type="text" id="nip" required class="w-full p-4 bg-slate-50 border-2 rounded-2xl font-bold input-focus"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div><label class="block text-[10px] font-black text-slate-400 uppercase mb-2 ml-1">Tempat Tanggal Lahir</label><input type="text" id="ttl" required class="w-full p-4 bg-slate-50 border-2 rounded-2xl font-bold input-focus"></div>
+                    <div><label class="block text-[10px] font-black text-slate-400 uppercase mb-2 ml-1">Pekerjaan</label><input type="text" id="job" required class="w-full p-4 bg-slate-50 border-2 rounded-2xl font-bold input-focus"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div><label class="block text-[10px] font-black text-slate-400 uppercase mb-2 ml-1">No. WhatsApp</label><div class="flex"><span class="inline-flex items-center px-4 rounded-l-2xl border-2 border-r-0 bg-slate-100 font-black text-slate-500">+62</span><input type="tel" id="phone" oninput="this.value = this.value.replace(/^0/, '')" required class="flex-1 p-4 bg-slate-50 border-2 rounded-r-2xl font-bold input-focus"></div></div>
+                    <div><label class="block text-[10px] font-black text-slate-400 uppercase mb-2 ml-1">Keperluan</label><input type="text" id="description" required class="w-full p-4 bg-slate-50 border-2 rounded-2xl font-bold input-focus"></div>
+                </div>
+
+                <button type="button" onclick="openSurvei()" class="w-full grad-primary text-white font-black py-5 rounded-3xl shadow-xl hover:scale-[1.01] transition-all uppercase tracking-widest text-sm mt-4">Kirim Permohonan</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="admin-modal" class="fixed inset-0 bg-black/95 hidden z-[200] overflow-y-auto p-4 backdrop-blur-md">
+        <div class="bg-white rounded-[3rem] w-full max-w-7xl mx-auto p-8 shadow-2xl mt-10">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4 border-b pb-6">
+                <div><h2 class="font-black text-3xl uppercase italic text-emerald-900 leading-none">Admin Dashboard</h2></div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="printAdminPDF()" class="bg-emerald-600 text-white px-5 py-3 rounded-2xl font-black text-[10px] uppercase shadow-lg">🖨️ Cetak Laporan Lengkap</button>
+                    <button onclick="toggleModal('admin-modal')" class="text-red-500 font-black bg-red-50 px-5 py-3 rounded-2xl text-[10px] uppercase">Tutup</button>
+                </div>
+            </div>
+            <div class="overflow-x-auto rounded-3xl border border-slate-100">
+                <table class="w-full text-[10px] border-collapse min-w-[1000px]">
+                    <thead>
+                        <tr class="bg-slate-50 uppercase text-slate-500 border-b font-black italic">
+                            <th class="p-4 text-left">Kode</th><th class="p-4 text-left">Pemohon</th><th class="p-4 text-left">Layanan</th><th class="p-4 text-center">Status</th><th class="p-4 text-center">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-table-body" class="divide-y divide-slate-100"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="complaint-modal" class="fixed inset-0 bg-black/80 hidden flex items-center justify-center p-4 z-[100] backdrop-blur-md">
+        <div class="bg-white p-8 rounded-[3rem] w-full max-w-md border-t-8 border-red-500 shadow-2xl">
+            <h3 class="font-black text-xl text-red-600 mb-4 uppercase italic text-center">Layanan Pengaduan</h3>
+            <input type="text" id="comp_name" placeholder="Nama Anda" class="w-full p-4 border-2 rounded-2xl mb-3 font-bold bg-slate-50">
+            <textarea id="comp_msg" placeholder="Tulis keluhan Anda..." rows="4" class="w-full p-4 border-2 rounded-2xl mb-4 font-bold bg-slate-50"></textarea>
+            <button onclick="sendComplaint()" class="w-full bg-red-600 text-white py-4 rounded-2xl font-black uppercase shadow-lg">Kirim via WhatsApp</button>
+            <button onclick="toggleModal('complaint-modal')" class="w-full mt-2 text-slate-400 text-[10px] font-black uppercase">Batal</button>
+        </div>
+    </div>
+
+    <div id="survei-modal" class="fixed inset-0 bg-black/80 hidden flex items-center justify-center p-4 z-[100] backdrop-blur-md">
+        <div class="bg-white p-10 rounded-[4rem] w-full max-w-md text-center">
+            <h3 class="font-black text-2xl text-emerald-900 mb-8 uppercase italic">Rating Layanan</h3>
+            <div class="flex justify-around gap-4 mb-10">
+                <label class="cursor-pointer flex-1"><input type="radio" name="ikm_rating" value="Puas" class="hidden peer" checked><div class="p-5 bg-slate-50 rounded-[2rem] border-4 border-transparent peer-checked:border-emerald-500 text-5xl grayscale peer-checked:grayscale-0">😊</div></label>
+                <label class="cursor-pointer flex-1"><input type="radio" name="ikm_rating" value="Cukup" class="hidden peer"><div class="p-5 bg-slate-50 rounded-[2rem] border-4 border-transparent peer-checked:border-amber-500 text-5xl grayscale peer-checked:grayscale-0">😐</div></label>
+                <label class="cursor-pointer flex-1"><input type="radio" name="ikm_rating" value="Kurang" class="hidden peer"><div class="p-5 bg-slate-50 rounded-[2rem] border-4 border-transparent peer-checked:border-red-500 text-5xl grayscale peer-checked:grayscale-0">🙁</div></label>
+            </div>
+            <button id="final-btn" onclick="submitFinal()" class="w-full grad-primary text-white py-5 rounded-3xl font-black uppercase tracking-widest shadow-xl">Kirim & Unduh Bukti</button>
+        </div>
+    </div>
+
+    <div id="track-modal" class="fixed inset-0 bg-black/80 hidden flex items-center justify-center p-4 z-[60] backdrop-blur-md">
+        <div class="bg-white p-10 rounded-[3rem] w-full max-w-sm text-center shadow-2xl">
+            <h3 class="font-black text-2xl text-emerald-900 mb-6 uppercase italic">Lacak Berkas</h3>
+            <input type="text" id="track_code" placeholder="MAN2-XXXXX" class="w-full p-5 border-2 rounded-2xl mb-4 text-center font-black text-xl uppercase tracking-widest input-focus">
+            <button onclick="trackNow()" class="w-full grad-primary text-white py-4 rounded-2xl font-black uppercase shadow-lg transition-all hover:scale-105">Cek Status</button>
+            <div id="track_res" class="mt-6 p-6 bg-slate-50 rounded-2xl hidden text-left italic text-sm font-bold text-emerald-900 border"></div>
+            <button onclick="toggleModal('track-modal')" class="mt-4 text-slate-400 text-[10px] font-black uppercase">Tutup</button>
+        </div>
+    </div>
+
+    <script>
+        const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzToGwTKaVVZArM1t8Gar6qSYjPmDsvyqwYwkM9NRjg1OgRFFCq483NKyTGP3YGhCZUXw/exec"; 
+        window.allAdminData = [];
+
+        function toggleModal(id) { document.getElementById(id).classList.toggle('hidden'); }
+
+        function openSurvei() {
+            if(document.getElementById('ptsp-form').checkValidity()) { toggleModal('survei-modal'); }
+            else { document.getElementById('ptsp-form').reportValidity(); }
+        }
+
+        async function submitFinal() {
+            const btn = document.getElementById('final-btn');
+            btn.disabled = true; btn.innerText = "MENGIRIM...";
+            const code = 'MAN2-' + Math.random().toString(36).substr(2, 5).toUpperCase();
+            const data = {
+                action: 'add', code: code,
+                service_type: document.getElementById('service_type').value,
+                applicant_type: document.getElementById('applicant_type').value,
+                name: document.getElementById('name').value,
+                nip: document.getElementById('nip').value,
+                ttl: document.getElementById('ttl').value,
+                job: document.getElementById('job').value,
+                phone: "+62" + document.getElementById('phone').value,
+                description: document.getElementById('description').value,
+                rating: document.querySelector('input[name="ikm_rating"]:checked').value
+            };
+            try {
+                await fetch(WEB_APP_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(data) });
+                generateReceiptPDF(data.name, data.service_type, data.code);
+                alert("BERHASIL! Bukti pendaftaran PDF terunduh.\nKode Lacak: " + code);
+                location.reload();
+            } catch (e) { alert("Gagal!"); btn.disabled = false; }
+        }
+
+        function generateReceiptPDF(name, service, code) {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF('p', 'mm', [100, 150]);
+            doc.setFillColor(5, 120, 80); doc.rect(0, 0, 100, 20, 'F');
+            doc.setFontSize(12); doc.setTextColor(255, 255, 255); doc.text("BUKTI REGISTRASI", 50, 12, { align: "center" });
+            doc.setTextColor(0, 0, 0); doc.setFontSize(10); doc.text(name.toUpperCase(), 15, 45);
+            doc.setFontSize(8); doc.text(service, 15, 60);
+            doc.setFontSize(16); doc.setTextColor(5, 120, 80); doc.text(code, 50, 95, { align: "center" });
+            doc.save(`BUKTI_${code}.pdf`);
+        }
+
+        function showAdmin() { if(prompt("Password Admin:") === "admin123") { toggleModal('admin-modal'); fetchAdminData(); } }
+
+        async function fetchAdminData() {
+            const tbody = document.getElementById('admin-table-body');
+            tbody.innerHTML = "<tr><td colspan='5' class='p-10 text-center font-bold text-emerald-600'>MEMUAT DATABASE...</td></tr>";
+            try {
+                const res = await fetch(WEB_APP_URL + "?action=fetchAll&t=" + new Date().getTime());
+                const data = await res.json();
+                window.allAdminData = data.reverse();
+                renderAdminTable(window.allAdminData);
+            } catch (e) { tbody.innerHTML = "<tr><td colspan='5' class='p-10 text-center text-red-500'>ERROR KONEKSI</td></tr>"; }
+        }
+
+        function renderAdminTable(dataArray) {
+            document.getElementById('admin-table-body').innerHTML = dataArray.map(row => {
+                const badge = row.status === 'Selesai' ? 'bg-green-500' : row.status === 'Diproses' ? 'bg-blue-500' : 'bg-amber-400';
+                return `
+                <tr class="hover:bg-emerald-50 border-b">
+                    <td class="p-4 font-black">${row.code}</td>
+                    <td class="p-4"><div class="font-bold uppercase">${row.name}</div><div class="text-[8px] italic text-slate-400">NIP: ${row.nip}</div></td>
+                    <td class="p-4 uppercase font-bold text-emerald-700">${row.service}</td>
+                    <td class="p-4 text-center"><span class="px-2 py-1 rounded-full text-[8px] text-white uppercase ${badge}">${row.status}</span></td>
+                    <td class="p-4 text-center">
+                        <div class="flex justify-center gap-1">
+                            <button onclick="updateStatus('${row.code}', 'Diproses')" class="bg-blue-100 text-blue-600 p-2 rounded-lg hover:bg-blue-600 hover:text-white transition-all">⚙️</button>
+                            <button onclick="updateStatus('${row.code}', 'Selesai')" class="bg-green-100 text-green-600 p-2 rounded-lg hover:bg-green-600 hover:text-white transition-all">✅</button>
+                            <button onclick="deleteData('${row.code}')" class="bg-red-100 text-red-600 p-2 rounded-lg hover:bg-red-600 hover:text-white transition-all">🗑️</button>
+                        </div>
+                    </td>
+                </tr>`;
+            }).join('');
+        }
+
+        async function updateStatus(code, ns) {
+            if(!confirm(`Ubah status ${code} ke ${ns.toUpperCase()}?`)) return;
+            await fetch(WEB_APP_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify({ action: 'updateStatus', code: code, newStatus: ns }) });
+            fetchAdminData();
+        }
+
+        async function deleteData(code) {
+            if(!confirm(`HAPUS PERMANEN data ${code}?`)) return;
+            await fetch(WEB_APP_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify({ action: 'delete', code: code }) });
+            fetchAdminData();
+        }
+
+        function trackNow() {
+            const input = document.getElementById('track_code').value.toUpperCase();
+            const f = window.allAdminData.find(r => r.code === input);
+            const div = document.getElementById('track_res'); div.classList.remove('hidden');
+            div.innerHTML = f ? `STATUS: ${f.status}<br>LAYANAN: ${f.service}` : "KODE TIDAK DITEMUKAN";
+        }
+
+        function printAdminPDF() {
+            const { jsPDF } = window.jspdf; const doc = new jsPDF('l', 'mm', 'a4');
+            doc.setFontSize(16); doc.text("LAPORAN DATA SI-LANCAR", 148, 20, {align: 'center'});
+            const body = window.allAdminData.map(r => [r.code, r.name, r.nip, r.ttl, r.job, r.service, r.status]);
+            doc.autoTable({ startY: 30, head: [['KODE', 'NAMA', 'NIP/NIK', 'TTL', 'PEKERJAAN', 'LAYANAN', 'STATUS']], body: body, theme: 'grid', styles: {fontSize: 7} });
+            doc.save("Laporan_Full.pdf");
+        }
+
+        function sendComplaint() {
+            const n = document.getElementById('comp_name').value;
+            const m = document.getElementById('comp_msg').value;
+            if(!n || !m) return alert("Isi Nama & Pesan");
+            window.open(`https://wa.me/6285248272536?text=*ADUAN SI-LANCAR*%0A%0ANama: ${n}%0APesan: ${m}`);
+            toggleModal('complaint-modal');
+        }
+    </script>
+</body>
+</html>
